@@ -78,7 +78,7 @@ pre code { background: none; padding: 0; overflow-wrap: normal; color: inherit; 
 .go { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; border-radius: 99px; padding: .7rem 1.35rem; background: var(--teal-deep); color: var(--on-teal); text-decoration: none; }
 .go:hover { background: light-dark(#085e56, #5eead4); }
 .next { font-weight: 700; }
-.ui { font-weight: 650; color: var(--ink); background: var(--tint); border-radius: 7px; padding: .06em .32em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ui { font-weight: 650; color: var(--ink); background: var(--tint); border-radius: 7px; padding: .06em .26em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .says { color: var(--ink); font-style: normal; }
 .table { overflow-x: auto; margin: 0 0 1.4em; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
 table { border-collapse: collapse; width: 100%; margin: 0; font-size: .98rem; line-height: 1.5; }
@@ -253,6 +253,11 @@ dialog.say::backdrop { background: rgb(6 30 27 / .45); }
 .turn { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3.5rem; padding-top: 1.3rem; border-top: 1px solid var(--line); } .turn a { font-weight: 700; text-decoration: none; } .turn a:last-child { text-align: right; margin-left: auto; } .turn small { display: block; font-weight: 400; color: var(--soft); }
 .index { columns: 2; column-gap: clamp(2rem, 6vw, 5rem); } .index section { break-inside: avoid; margin-bottom: 2.6rem; } .index h2 { font-size: 1.55rem; margin-bottom: .6rem; } .index ul { list-style: none; padding: 0; margin: 0; } .index li { border-top: 1px solid var(--line); margin: 0; } .index a { display: block; padding: .75rem .2rem; text-decoration: none; color: var(--body); line-height: 1.45; } .index a b { display: block; color: var(--teal); font-size: 1.08rem; } .index a:hover b { text-decoration: underline; }
 .marks { display: grid; gap: .3rem 1.2rem; grid-template-columns: auto 1fr; align-items: center; }
+
+/* Narrow pictures of the panel stand on the same rings as the stories. */
+.manual .shot.panel picture { display: block; position: relative; overflow: hidden; border-radius: 24px; background: var(--tint); padding: clamp(1rem, 4vw, 1.9rem); }
+.manual .shot.panel picture::before { content: ""; position: absolute; inset: 0; background: repeating-radial-gradient(circle at 88% 105%, transparent 0 38px, var(--ring) 38px 39.5px); }
+.manual .shot.panel img { position: relative; margin: auto; }
 
 /* Text pages with a list at the side */
 .with-list { display: grid; grid-template-columns: minmax(0, 44rem) minmax(10rem, 1fr); gap: 0 clamp(2rem, 8vw, 8rem); }

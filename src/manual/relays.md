@@ -4,7 +4,7 @@ description: A relay is a small post office. You hand in what you say, and other
 group: Your network
 order: 17
 ---
-{% shot "network", "The page Network with one active relay, a field to add another one, and the button Publish list.", "" %}
+{% shot "network", "The page Network with one active relay, a field to add another one, and the button Publish list.", "In this picture the relay of the project answers. For you it does so once it is open." %}
 
 ## Why there are several
 
@@ -12,7 +12,7 @@ There is no server of Attention that everything depends on. Your statements go t
 
 Attention starts with these:
 
-- <code>{{ status.relay }}</code>, run by this project{% if not status.relayOpen %}. **It is not open to the public yet.** Until then you will see it as {% w "network.relayDown" %}, and the others do the work{% endif %}
+- <code>{{ status.relay }}</code>, run by this project{% if not status.relayOpen %}. **It is not open to the public yet.** Until then you will see it as {% w "network.relayDown" %}, and the others do the work.{% endif %}
 {% for r in status.publicRelays %}- <code>{{ r }}</code>
 {% endfor %}
 

@@ -30,7 +30,7 @@ Open the gear and choose {% w "settings.problems" %}. A page of its own opens.
 
 ## Find a problem
 
-Everybody can write a report, so your trust network keeps the list clean. {% w "problems.from" %} has four choices:
+Everybody can write a report, so your trust network keeps the list clean. The first list below the search has four choices:
 
 | Choice | You see |
 | --- | --- |
@@ -39,7 +39,7 @@ Everybody can write a report, so your trust network keeps the list clean. {% w "
 | {% w "problems.fromUndistrusted" %} | Everybody, without those you or your network distrust. Good for finding new people |
 | {% w "problems.fromEveryone" %} | Really everybody, also spam |
 
-{% w "problems.show" %} sorts by {{ "problems.statusOpen" | word }}, {{ "problems.showDone" | word }}, or {{ "problems.showAll" | word }}. The search finds words, names, and the number of a report, such as *#65ab1a5a*. When something is hidden, the page says so, and {% w "problems.showHidden" %} brings it out.
+The second list shows {% w "problems.statusOpen" %}, {% w "problems.showDone" %}, or {% w "problems.showAll" %}. The search finds words, names, and the number of a report, such as *#65ab1a5a*. When something is hidden, the page says so, and {% w "problems.showHidden" %} brings it out.
 
 Click the name of an author to open them in the side panel, and to trust or distrust them.
 

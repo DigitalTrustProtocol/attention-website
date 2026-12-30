@@ -38,7 +38,7 @@ A switch hides a post when the answer about the author **or** the rating of the 
 - **The first posts can still be there.** When you open or reload a page, X shows the first posts before Attention knows the authors. It looks them up and hides them from then on, while you scroll.
 - It works in your timeline, on profiles, in lists, and in search results. On the page of a single post, all answers stay.
 - After you turn a switch off, reload X to get the posts back.
-- There is no list yet of what was hidden, and why. That is planned, because hidden should never mean secret.
+- There is no list yet of what was hidden, and why. We know that this is missing, because hidden should never mean secret.
 
 {% sees "private" %}
 Nobody can see what you hide. Not X, not the author, and not the people who trust you.
