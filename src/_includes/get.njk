@@ -1,0 +1,8 @@
+{#- How to get Attention today. Change src/_data/status.json, not this. -#}
+{%- if status.storeUrl %}
+<p>Version {{ status.version }}. It works in Chrome and other browsers built on it.</p>
+<p><a class="go" href="{{ status.storeUrl }}">Add Attention to Chrome</a></p>
+{%- else %}
+<p>{{ status.short }} Attention is <b>not in the Chrome Web Store yet</b>. If you know your way around a command line, you can build it from the source code in a few minutes.</p>
+<p><a class="go" href="/start/">How to build it</a></p>
+{%- endif %}

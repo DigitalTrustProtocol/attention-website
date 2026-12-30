@@ -1,1 +1,105 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Attention</title><style>body{font:18px/1.6 system-ui,sans-serif;max-width:34rem;margin:20vh auto;padding:0 1.5rem;color:#17211f;background:#f8fbfa}a{color:#0f766e}</style></head><body><h1>Attention</h1><p>A like is a crowd score. Attention is advice from people you actually trust, shown on X, right where you read.</p><p>This site is being built today. The extension is on <a href="{{ site.source }}">GitHub</a>.</p></body></html>
+---
+layout: base.njk
+title: "Attention: advice from people you trust, right on X"
+description: "A like is a crowd score. Attention shows on X what the people you trust think of an account or a post, right where you read."
+script: live.js
+---
+{% from "post.njk" import post, mark, star %}
+<div class="wrap hero" id="live">
+  <div class="text">
+    <div class="intro">
+      <h1><span class="loud">48,213 likes.</span> <span class="true">Mira says skip it.</span></h1>
+      <p class="lead">A like is a crowd score. Attention shows you what the people you trust think of an account or a post, right where you read it on X.</p>
+      <p class="now">{{ status.short }} <a href="/start/">How to get it</a></p>
+    </div>
+    <div class="map">
+      <div class="rings">
+        <svg viewBox="0 0 560 500" aria-hidden="true">
+          <circle class="orbit" cx="280" cy="250" r="82" opacity=".5" stroke-width="2.2"/><circle class="orbit" cx="280" cy="250" r="158" opacity=".34" stroke-width="1.8"/><circle class="orbit" cx="280" cy="250" r="226" opacity=".22" stroke-width="1.5"/>
+          <circle class="wave" cx="280" cy="250" r="26"/>
+          <g id="wires"></g>
+        </svg>
+        <span class="node me" style="--x:50%;--y:50%"><img src="/assets/faces/robin.svg" alt="" width="66" height="66"><span>You</span></span>
+        {%- for p in world.people %}{% if p.key != "robin" and p.key != "socks" %}
+        <button type="button" class="node js-only" data-node="{{ p.key }}" data-verdict="{{ live.people[p.key].verdict }}" style="--x:50%;--y:50%"><img src="/assets/faces/{{ p.key }}.svg" alt="" width="50" height="50"><span>{{ p.name.split(" ")[0] }}</span></button>
+        {%- endif %}{% endfor %}
+      </div>
+      <p class="hint js-only" id="hint" role="status">Click a face. Trust or distrust somebody, and see what changes in the timeline.</p>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="stage-bar js-only">
+      <div class="switch" role="group" aria-label="What to show"><button type="button" data-view="crowd" aria-pressed="false">The crowd</button><button type="button" data-view="people" aria-pressed="true">Your people</button></div>
+      <span class="small">Try it. Nothing you click here is sent anywhere.</span>
+    </div>
+    <div class="feed" id="feed" tabindex="0" role="region" aria-label="An invented timeline">
+      {%- for p in live.posts | pick([1, 2, 4, 3, 5, 9, 6, 8, 7, 13, 10, 14, 11, 12]) %}
+      {{ post(p, live.people[p.who], true) }}
+      {%- endfor %}
+    </div>
+  </div>
+</div>
+<dialog class="say" id="say" aria-labelledby="say-name"></dialog>
+<script type="application/json" id="world">{{ world | json | safe }}</script>
+
+<section class="band">
+  <div class="wrap">
+    <h2>What the marks say</h2>
+    <div class="glance">
+      <div id="sample">{{ post(live.posts[2], live.people.tomas) }}</div>
+      <ul class="parts" id="parts">
+        <li><button type="button" data-part=".pill"><span class="what" data-verdict="trusted"><span class="pill">Trusted · 2°</span></span><span><b>The answer about the person.</b> Someone you trust trusts Tomas. 2° means two steps away from you.</span></button></li>
+        <li><button type="button" data-part=".name"><span class="what" data-verdict="trusted"><b class="name">Tomas</b></span><span><b>The line under the name</b> says the same, for when you only skim.</span></button></li>
+        <li><button type="button" data-part=".mark"><span class="what">{{ mark() }}</span><span><b>The small icon</b> is where you give your own answer.</span></button></li>
+        <li><button type="button" data-part=".rate"><span class="what" data-tone="trusted"><span class="act rate"><span class="score">5</span>{{ star() }}</span></span><span><b>The star</b> is about this one post: 0 to 5, from people you trust. Click it to rate the post yourself.</span></button></li>
+        <li><button type="button" data-part="side"><span class="what"><span class="bar"></span></span><span><b>The line at the side</b> has the color of the rating. Click it, and the post opens in the panel.</span></button></li>
+      </ul>
+    </div>
+    <ul class="legend"><li><i></i>Solid and green: trusted</li><li class="d"><i></i>Dashed and yellow: opinions differ</li><li class="p"><i></i>Dotted and red: distrusted</li><li>No mark: nobody you trust has said anything. That is not bad, only unknown.</li></ul>
+  </div>
+</section>
+
+<section class="wrap quiet">
+  <div class="text">
+    <h2><span class="loud">6 likes.</span> <span class="true">Jonas says read every word.</span></h2>
+    <p>It works in the other direction too. Tomas found a forgotten bridge, and almost nobody saw it. Jonas was there, so he gave it five stars and wrote why.</p>
+    <p>That is the difference between a number and an answer: you can ask an answer where it comes from. Open the side panel, and you see who said what. Press {% w "panel.path" %}, and you see how it reached you.</p>
+    <p>There is no score for everybody. Your neighbor can get another answer about the same person, and you are both right, because you trust different people.</p>
+    <p><a class="next" href="/stories/">Seven short stories about using it</a></p>
+  </div>
+  <div class="duo">
+    {% shot "x-user", "The side panel for Priya Nair: Trusted, two steps away, with the statements of Aiko Tan and Mira Holt.", "", "panel" %}
+    <ol class="chain" aria-label="How the answer about Priya reached you">
+      <li><img src="/assets/faces/robin.svg" alt="" width="72" height="72"><b>You</b>trust Mira</li>
+      <li><img src="/assets/faces/mira.svg" alt="" width="72" height="72"><b>Mira</b>trusts Priya</li>
+      <li><img src="/assets/faces/priya.svg" alt="" width="72" height="72"><b>Priya</b>Trusted · 2°</li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap never">
+  <h2>What Attention never does</h2>
+  <ul>
+    <li><s>Post, like, follow, or write for you</s><small>It reads the page and adds its marks. It never acts on X in your name.</small></li>
+    <li><s>Send the text of a post anywhere</s><small>What you read stays in your browser. A rating names the number of the post, never its words.</small></li>
+    <li><s>Hide ads</s><small>An ad gets the same marks as every post, and it stays where it is.</small></li>
+    <li><s>Decide for you</s><small>Nothing is hidden until you turn it on, and your own answer always comes before everybody else's.</small></li>
+  </ul>
+</section>
+
+<section class="wrap">
+  <h2 style="margin-bottom:1.6rem">Before you say whom you trust</h2>
+  <div class="split">
+    <div><h3>Stays in your browser</h3><ul><li>The posts you read and what they say</li><li>Your secret key</li><li>What you hide, and all other settings</li><li>Everything you do in Demo</li></ul></div>
+    <div><h3>Everybody can see</h3><ul><li>Whom you trust and distrust</li><li>How you rate a post, and your note</li><li>That your key and your X account belong together, if you connect them</li></ul><p style="margin:1rem 0 0">These are public statements with your signature. You can take one back, but others may have kept a copy.</p></div>
+  </div>
+  <p style="margin-top:1.4rem"><a class="next" href="/privacy/">All about privacy</a></p>
+</section>
+
+<section class="wrap today">
+  <div>
+    <h2>Where it stands today</h2>
+    {% include "get.njk" %}
+  </div>
+  <p>Under Attention lies an open protocol for trust. It says how such a statement is written and signed, so that other apps can read it too. You don't need to know it to use Attention. If you are curious: <a href="{{ site.protocol }}/">the Digital Trust Protocol</a>.</p>
+</section>

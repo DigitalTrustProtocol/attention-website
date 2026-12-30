@@ -1,0 +1,14 @@
+---
+layout: base.njk
+title: The manual
+description: One page for each thing Attention can do. What it is for, how to do it, what you see, and what others can see.
+permalink: /manual/
+---
+{%- set groups = ["On X", "The side panel", "You", "Your network", "Everything else"] -%}
+<div class="wrap page-head"><h1>{{ title }}</h1><p class="lead">{{ description }}</p><p>New here? <a href="/start/">Get started</a> first, and come back when you wonder about something.</p></div>
+<div class="wrap index">
+{%- for g in groups %}
+<section><h2>{{ g }}</h2><ul>{% for m in collections.manual %}{% if m.data.group == g %}<li><a href="{{ m.url }}"><b>{{ m.data.title | replace("Panel: ", "") }}</b>{{ m.data.description }}</a></li>{% endif %}{% endfor %}</ul></section>
+{%- endfor %}
+</div>
+<div class="wrap prose" style="margin-top:2rem"><p class="small" style="max-width:44rem">The manual describes version {{ status.version }}. All pictures are real screenshots of the extension. The page behind it is a stand-in for X, with invented people.</p></div>

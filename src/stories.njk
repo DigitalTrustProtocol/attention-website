@@ -1,0 +1,68 @@
+---
+layout: base.njk
+title: Seven small stories
+description: What it is like to use Attention, told with people who don't exist and problems that do.
+permalink: /stories/
+---
+{% from "post.njk" import post %}
+{%- macro says(who, name, stars, good, text) -%}<div class="quote"><img src="/assets/faces/{{ who }}.svg" alt="" width="36" height="36"><p><b>{{ name }}</b> <span class="stars{{ ' good' if good }}">{{ stars }}</span><br>{{ text }}</p></div>{%- endmacro -%}
+<div class="wrap page-head"><h1>{{ title }}</h1><p class="lead">{{ description }}</p></div>
+<div class="wrap">
+<section class="story" id="battery">
+  <div class="text"><h2>The battery that was too good</h2>
+  <p>Robin wants a new phone battery, and there it is: charges in nine seconds, lasts forty years, 48,000 likes. Robin has almost pressed the link.</p>
+  <p>Then the red dots under the name. Robin rests the mouse on the pill. Two people Robin trusts have warned about this account. One of them, Aiko, tests batteries for a living.</p>
+  <p>It took two seconds, and no search.</p>
+  <p><a class="next" href="/manual/marks/">What the marks mean</a></p></div>
+  <div class="scene">{{ post(live.posts[1], live.people.miracle) }}{{ says("aiko", "Aiko", "☆☆☆☆☆", false, "Nine seconds would melt the cable.") }}{{ says("mira", "Mira", "★☆☆☆☆", false, "The photo is an ordinary power bank.") }}</div>
+</section>
+<section class="story" id="bridge">
+  <div class="text"><h2>The bridge nobody saw</h2>
+  <p>Tomas spent a winter in the archive and found a bridge that the town had forgotten. He wrote about it. Six people liked it.</p>
+  <p>Jonas put on his boots, went to the river, and saw the stones. He gave the post five stars. Now everybody who trusts Jonas sees a green star, and stops at a post they would have scrolled past.</p>
+  <p>Good things are often quiet. One person who was there is enough to make them heard.</p>
+  <p><a class="next" href="/manual/rate/">How to rate a post</a></p></div>
+  <div class="scene">{{ post(live.posts[2], live.people.tomas) }}{{ says("jonas", "Jonas", "★★★★★", true, "I saw the stones myself.") }}</div>
+</section>
+<section class="story" id="stranger">
+  <div class="text"><h2>A stranger with a weather map</h2>
+  <p>A storm is coming, and everybody shouts. Somebody called Omar writes calmly that it will turn north. Robin has never heard of Omar.</p>
+  <p>But the pill says <em>Trusted · 3°</em>. Robin presses Path. Mira trusts Priya, because she checks her sources. Priya trusts Omar, because his forecasts are honest about what he does not know. Robin takes in the laundry, slowly.</p>
+  <p>The next time Omar writes something, he is not a stranger any more.</p>
+  <p><a class="next" href="/manual/path-and-graph/">How to see the path</a></p></div>
+  <div class="scene">{{ post(live.posts[13], live.people.omar) }}
+    <ol class="chain" aria-label="The path from you to Omar"><li><img src="/assets/faces/robin.svg" alt="" width="72" height="72"><b>Robin</b></li><li><img src="/assets/faces/mira.svg" alt="" width="72" height="72"><b>Mira</b>1 step</li><li><img src="/assets/faces/priya.svg" alt="" width="72" height="72"><b>Priya</b>2 steps</li><li><img src="/assets/faces/omar.svg" alt="" width="72" height="72"><b>Omar</b>3 steps</li></ol></div>
+</section>
+<section class="story" id="meeting">
+  <div class="text"><h2>Two friends who disagree</h2>
+  <p>“The city is about to ban bicycles!” Mira trusts Breaking 24/7, because they are fast. Jonas distrusts them, because he was at the meeting, and nobody said this.</p>
+  <p>Attention does not pick a winner. The pill turns yellow and says <em>Mixed trust</em>. Robin opens the panel, reads both, and writes to Mira. That evening Mira changes her mind.</p>
+  <p>Yellow is not a mistake. It is an invitation to look.</p>
+  <p><a class="next" href="/manual/x-user/">Where to read the reasons</a></p></div>
+  <div class="scene">{{ post(live.posts[4], live.people.breaking) }}{{ says("jonas", "Jonas", "★☆☆☆☆", false, "I was at the meeting. Nobody said this.") }}</div>
+</section>
+<section class="story" id="sold">
+  <div class="text"><h2>The account that changed hands</h2>
+  <p>For years Kai wrote about the harbor and a gull with bad manners. Robin trusted him. Then Kai sold his account and went sailing. The name and the photo stayed. The posts became ads.</p>
+  <p>Mira and Jonas noticed first, and distrusted the account. Robin was on holiday and noticed nothing. But when Robin comes back, there is a yellow triangle beside <em>Trusted by you</em>: two people you trust have distrusted this since.</p>
+  <p>Robin looks, understands, and presses Distrust. Nobody had to decide it from above.</p>
+  <p><a class="next" href="/manual/warnings/">When Attention warns you</a></p></div>
+  <div class="scene">{% shot "warning", "The profile of Kai Winter with a yellow triangle. The card says that 2 people you trust have distrusted this since you trusted it.", "" %}</div>
+</section>
+<section class="story" id="evening">
+  <div class="text"><h2>An evening with less noise</h2>
+  <p>It is late, and Robin only wants to read a little. Under Display, Robin turns on one switch: hide what is distrusted. Reload.</p>
+  <p>The miracle battery is gone. So is the grandfather who taught ten lessons about leadership to at least four different accounts. The bridge is there, the kingfishers are there, and the gull is back with a friend.</p>
+  <p>The ad for socks is still there too. Attention does not touch ads.</p>
+  <p><a class="next" href="/manual/hide/">How to hide posts</a></p></div>
+  <div class="scene">{{ post(live.posts[17], live.people.aiko) }}<p class="gone">Hidden: Leadership Poems</p>{{ post(live.posts[16], live.people.kai) }}</div>
+</section>
+<section class="story" id="teacher">
+  <div class="text"><h2>The teacher who rates on the bus</h2>
+  <p>Mira teaches physics. On the bus home she gives stars: five for Priya, who read the study and found that it had eleven people in it, and one for the battery. It takes her three minutes a day.</p>
+  <p>Twenty of her old pupils trust her. For them, those three minutes are a filter they could not buy. Mira has no large account, and she does not want one. She only has a good eye, and people who know it.</p>
+  <p>You don't need many followers to be useful here. You need a few people who trust you, and to be careful with what you say.</p>
+  <p><a class="next" href="/manual/connect/">How others can hear you</a></p></div>
+  <div class="scene">{{ post(live.posts[3], live.people.priya) }}{{ says("mira", "Mira", "★★★★★", true, "Insightful") }}</div>
+</section>
+</div>

@@ -1,0 +1,154 @@
+---
+layout: base.njk
+title: The relay
+description: What our relay is for, what it takes and what it refuses, and how to run one yourself.
+permalink: /relay/
+templateEngineOverride: njk,md
+---
+<div class="wrap page-head"><h1>{{ title }}</h1><p class="lead">{{ description }}</p></div>
+<div class="wrap with-list"><div class="prose">
+
+{% if status.relayOpen %}
+Its address is <code>{{ status.relay }}</code>. Attention uses it from the start, together with public relays run by others.
+{% else %}
+{% tip %}
+**It is not open to the public yet.** The address will be <code>{{ status.relay }}</code>. Until then, Attention works over public relays run by others.
+{% endtip %}
+{% endif %}
+
+## What it is for
+
+A relay keeps signed statements and hands them out to everybody who asks. It decides nothing. Whether you believe a statement is worked out in your own browser, from the people you trust.
+
+Any Nostr relay can do this. This project runs one of its own for three reasons:
+
+- it takes **only** what belongs to trust, so it stays small and quick;
+- it checks every statement against the rules, so nonsense does not spread;
+- [problem reports](/manual/report/) need one place where everybody finds them.
+
+It is not the center. You can turn it off under {% w "settings.network" %}, and Attention goes on working.
+
+## What it takes
+
+| Kind | What it is |
+| --- | --- |
+| `37909` | Trust or distrust of a key |
+| `37910` | Trust or distrust of an X account |
+| `37911` | A key and an account belong together |
+| `37914` | A rating of a post |
+| `0` | The profile of a key: name and photo |
+| `10002` | The list of relays somebody uses |
+| `1621` `1111` `1630` `1631` `1632` | Reports about Attention, comments on them, and marks such as “solved” |
+
+Everything else is refused: chat, pictures, articles, and reports about other things. The exact form of the first four is explained at the [Digital Trust Protocol]({{ site.protocol }}/).
+
+## What it refuses
+
+- **What has no valid signature.** Nobody can speak for another key.
+- **What breaks the rules of its kind.** A rating of 300, say, or a statement that is not clear about whom it means.
+- **What is too large.** A note has room for 1,024 characters, and a whole statement for 8 kilobytes. Files hidden in a profile are refused.
+- **What comes from the future.** More than ten minutes ahead of the clock is too much.
+- **Threats.** See below.
+
+## The content check
+
+Notes, names, and reports are free text, and free text can hurt people. So a small language model, on a computer of this project, reads every new text before it is stored.
+
+It answers with one word. When it says *unsafe*, as with a threat, the statement is refused. When it is only unsure, the statement goes through, because sharp criticism has to be possible. “Sells hope, not batteries” is no problem at all.
+
+- It sees **only the text**: no key, no name, no address.
+- The text does not go to another company.
+- A plain trust or a rating with one of the six words has nothing to check, and goes straight through.
+- If the check is not available, texts are not let in without it. The relay says “try again later”, and Attention does so by itself.
+- It makes mistakes, in both directions. If something of yours was refused without reason, you find the answer of the relay in your [outbox](/manual/outbox/), and your statement can still go out through your other relays.
+
+## The limits
+
+They protect the relay. They are not a judgment about the person, because many statements are not spam.
+
+| What | At most |
+| --- | --- |
+| Statements by one key, a day | 20,000 |
+| Statements from one internet address, a day | 50,000 |
+| Statements by one key with the same second as their time | 100 |
+| New texts, a minute | 100 by one key, 300 from one address |
+| New problem reports from one address, a day | 20 |
+| Reports, comments, and marks from one address together, a day | 100 |
+
+A day begins at midnight UTC. If you want to publish a large collection, spread it over several seconds and, if it is very large, over several days.
+
+## What it does not promise
+
+It is run by a small project. It can be down, and it can lose data. That is why your browser keeps a copy of what you said, and why Attention always uses several relays.
+
+Taking a statement back replaces the old one on this relay. Copies on other relays are not in our hands.
+
+## Run your own
+
+A relay for your family, your club, or your town is a small job. You need a Linux server with 2 GB of memory and a name for it, such as *relay.example.org*. We use [strfry](https://github.com/hoytech/strfry), which is open source. This guide assumes that you have worked on a server before.
+
+### 1. Install strfry
+
+Build it as its [own guide](https://github.com/hoytech/strfry#setup) describes, or use the Docker file in it. Then open the file `strfry.conf` and look for these lines:
+
+```ini
+db = "/var/lib/strfry/"
+
+relay {
+    bind = "127.0.0.1"
+    port = 7777
+
+    info {
+        name = "Relay of our club"
+        description = "Trust statements only"
+    }
+
+    writePolicy {
+        plugin = "/usr/local/bin/only-trust.py"
+    }
+}
+```
+
+### 2. Let in only what you want
+
+Without a filter, everybody can store everything. strfry asks a small program of yours about each statement. This one lets in what Attention needs. Save it as `/usr/local/bin/only-trust.py`:
+
+```python
+{% include "only-trust.py" %}```
+
+Make it executable with `chmod +x /usr/local/bin/only-trust.py`. strfry checks the signatures itself.
+
+If only some people should be able to write, put their public keys into `MEMBERS`, in the hex form and not as *npub*. Everybody can still read.
+
+### 3. Put it behind HTTPS
+
+Browsers want an encrypted connection. With [Caddy](https://caddyserver.com), these three lines are enough, and the certificate comes by itself:
+
+```text
+relay.example.org {
+    reverse_proxy 127.0.0.1:7777
+}
+```
+
+Behind such a proxy, every visitor seems to come from the same address. If you want to limit how much one address may send, tell strfry where the real one stands: set `realIpHeader = "x-forwarded-for"` in the part `relay`.
+
+### 4. Tell Attention
+
+{% steps %}
+1. Open the gear, then {% w "settings.network" %}.
+2. Type `wss://relay.example.org` and press {% w "common.add" %}. The dot turns green.
+3. Press {% w "network.publishList" %}. People who trust you now know where to find you.
+{% endsteps %}
+
+Keep one or two public relays switched on as well. Otherwise only those who know yours can hear you.
+
+### 5. Look after it
+
+- Make a copy of the folder with the data now and then, or use `strfry export > backup.jsonl`.
+- Keep an eye on the free disk space.
+- Decide what you do when somebody asks you to delete something. `strfry delete` can do it, and it is your server.
+
+Your relay has no content check then. For a group of people who know each other, a list of members is the better protection anyway.
+</div>
+<aside><nav class="onpage" aria-label="On this page"><p>On this page</p><!--list--></nav></aside>
+</div>

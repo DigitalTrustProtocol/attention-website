@@ -1,0 +1,7 @@
+[
+  { "url": "/stories/", "text": "Stories" },
+  { "url": "/start/", "text": "Get started" },
+  { "url": "/manual/", "text": "Manual" },
+  { "url": "/privacy/", "text": "Privacy" },
+  { "url": "/help/", "text": "Help" }
+]

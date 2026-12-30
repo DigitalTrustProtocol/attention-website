@@ -1,0 +1,102 @@
+---
+layout: base.njk
+title: Questions and help
+description: Short answers to what people ask, and where to find a person when that is not enough.
+permalink: /help/
+templateEngineOverride: njk,md
+---
+<div class="wrap page-head"><h1>{{ title }}</h1><p class="lead">{{ description }}</p></div>
+<div class="wrap with-list"><div class="prose faq">
+
+## About Attention
+
+<details><summary>How is this different from a like?</summary>
+
+A like is counted, no matter who gave it. A thousand fake accounts are a thousand likes. In Attention only people you trust can reach you, so a thousand fake accounts say nothing to you as long as none of your people trusts them.
+</details>
+<details><summary>Who decides what is trusted?</summary>
+
+You. You choose the first people, and they lead you to others. There is no list, no score for everybody, and no editor. Two people can see different answers about the same account, and both are right.
+</details>
+<details><summary>Isn't that a bubble?</summary>
+
+It can become one, if you only trust people who agree with you. Attention does not prevent that. But it shows you how each answer came about, tells you when your own people disagree with you, and shows yellow where they are divided. Trust people who are careful, not people who are on your side.
+</details>
+<details><summary>Can somebody use it to attack a person?</summary>
+
+Anybody can distrust anybody. But it only reaches those who trust the attacker. A crowd of strangers changes nothing on your screen, and one new key more has no weight at all.
+</details>
+<details><summary>Does it know what is true?</summary>
+
+No. It tells you what people you trust think. They can be wrong, and so can you. That is why the reasons are always there to read.
+</details>
+<details><summary>What does it cost?</summary>
+
+Nothing. It is open source with an MIT license, has no advertising, and uses no coin or token.
+</details>
+<details><summary>Does it belong to X?</summary>
+
+No. It is an independent project. X is a trademark of its owner. Attention only adds its marks to the page in your browser.
+</details>
+
+## Getting and using it
+
+<details><summary>Where can I download it?</summary>
+
+{% include "get.njk" %}
+</details>
+<details><summary>Which browsers does it work in?</summary>
+
+It is made for Chrome on a computer. Other browsers built on the same base, such as Edge or Brave, can load it too, but we have not tested them. It does not work in Firefox or Safari, or in the X app on a phone.
+</details>
+<details><summary>I see no marks at all. What is wrong?</summary>
+
+Probably nothing. In the beginning nobody in your network has said anything about most accounts. Switch to [Demo](/manual/demo/) to check: there, marks appear within seconds. If they don't, reload X, and look under [Display](/manual/display/) whether the switches are on.
+</details>
+<details><summary>I trust somebody, but I don't hear what they think.</summary>
+
+Their panel tells you why. If it says {% w "panel.connected.noNostr" %}, Attention does not know their key, or they don't have one. Only people who use Attention, or another app with the same protocol, can give you their advice. [More about keys and accounts](/manual/binding/)
+</details>
+<details><summary>Can the other person see that I distrust them?</summary>
+
+Yes, if they look. It is a public statement. Nobody is notified about it.
+</details>
+<details><summary>I clicked on the wrong thing!</summary>
+
+You have three seconds before it is sent. Click again and choose something else, or take it back. After that you can still change it, but others may have seen it. [The time to undo](/manual/outbox/)
+</details>
+<details><summary>I have lost my key.</summary>
+
+Do you have the [recovery file](/manual/recovery-file/)? Then it takes a minute. If not, nobody can bring the key back, and we can't either. Make a new one, put it in your X bio, and trust your people again. Those who trusted your old key have to trust you once more.
+</details>
+<details><summary>Does it make X slow?</summary>
+
+It should not. When looking people up takes too long, Attention takes one step off the size of your network by itself. If you do notice something, please [tell us](/manual/report/).
+</details>
+
+## About the technology
+
+<details><summary>What is Nostr, and why do I need it?</summary>
+
+Nostr is an open network for signed messages. X does not let you sign anything, so Attention uses a Nostr key for that. You don't need another app, and in daily use you hardly notice it.
+</details>
+<details><summary>What is the Digital Trust Protocol?</summary>
+
+The common language beneath Attention. It says how “I trust this person” is written, so that any app can understand it. [It has its own website]({{ site.protocol }}/).
+</details>
+<details><summary>What if this project disappears?</summary>
+
+Your key and your statements belong to you. They are on several relays, in an open format, and the source code is public. Somebody else could go on from there.
+</details>
+
+<h2 id="contact">Where to find help</h2>
+
+- **Something does not work:** open the gear in the extension and choose {% w "settings.problems" %}. [How that works](/manual/report/){% if not status.relayOpen %}. Reports there arrive once our relay is open. Until then, please use GitHub.{% else %}.{% endif %}
+- **You have a GitHub account:** write an [issue]({{ site.issues }}).
+- **You found a hole that could harm people:** please don't write it in public. Use the [private form on GitHub]({{ site.security }}).
+- **Everything else:** <{{ site.mail }}>
+
+Never send us your secret key or your recovery file. We don't need them, for anything.
+</div>
+<aside><nav class="onpage" aria-label="On this page"><p>On this page</p><!--list--></nav></aside>
+</div>

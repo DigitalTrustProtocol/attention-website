@@ -1,0 +1,72 @@
+---
+layout: base.njk
+title: What others can see
+description: Attention reads what is on your screen, and publishes only what you say. Here is exactly where the line is.
+permalink: /privacy/
+templateEngineOverride: njk,md
+---
+<div class="wrap page-head"><h1>{{ title }}</h1><p class="lead">{{ description }}</p></div>
+<div class="wrap">
+<div class="split">
+<div><h2>Stays in your browser</h2><ul>
+<li><b>The posts you read.</b> Their text never leaves your computer</li>
+<li><b>Your secret key.</b> It is stored encrypted, and no website can use it</li>
+<li>Whom you looked at, and what you searched for</li>
+<li>What you hide, your warnings, and all settings</li>
+<li>Everything you do in Demo, except problem reports</li>
+</ul></div>
+<div><h2>Everybody can see, for good</h2><ul>
+<li><b>Whom you trust and distrust</b>, with your note</li>
+<li><b>How you rate a post</b>, with the word and your note. It names the number of the post and the account that wrote it</li>
+<li>Which account belongs to which key, when you confirm it</li>
+<li>The profile and the list of relays, if you publish them</li>
+<li>Problem reports and comments on them</li>
+</ul></div>
+</div>
+</div>
+<div class="wrap with-list" style="margin-top:3rem"><div class="prose">
+
+## Public means public
+
+What you say goes to [relays](/manual/relays/), and from there to everybody who asks. That is how your friends hear it. It is also how somebody you have never met can read it, today or in ten years.
+
+You can take a statement back, and Attention then forgets it. But a relay can keep the old one, and so can everybody who made a copy. **It cannot be erased for certain.** So write notes as you would write them on a poster with your name on it.
+
+## Is my name on it?
+
+Your key is on it. Whether your name is, is up to you.
+
+If you never [connect your X account](/manual/connect/), others see statements by a key, and do not know that it is you. But be careful: whom you trust says something about you. If you trust your whole family and your running club, somebody who knows you can guess.
+
+As soon as your key stands in your X bio, everybody can see that all of it is yours, also what you said before.
+
+## What relays can see
+
+Every relay sees your internet address, like every website you visit. It also sees which keys your browser asks for, and that is a good part of your network. If that matters to you, use a relay of somebody you trust, or [run your own](/relay/#run-your-own), and turn the others off.
+
+## What goes to others
+
+| To | What | When |
+| --- | --- | --- |
+| Relays you have chosen, and up to eight that people in your network name | Your public statements, and questions about keys, accounts, and posts | While you use it live |
+| X | Nothing beyond what your browser does anyway. Photos in the panel are loaded from X | When you open the panel |
+| The website a Nostr profile names for its photo | The request for that photo | When Attention shows it |
+| Google, if Chrome Sync is on | The list of relays, the language, and your public key. Never the secret one | As with other Chrome settings |
+| The relay of this project | Problem reports | Only when you press Publish |
+
+There are no statistics about you, no advertising, and nothing is sold.
+
+## What it reads on X
+
+Names, numbers, bios, and posts that X has already put on your screen. It does not search X in the background. It does not touch direct messages. It never posts, likes, or follows. The only thing it changes is what it adds to the page, and what [you ask it to hide](/manual/hide/).
+
+## The full text
+
+The [privacy policy]({{ site.policy }}) says all of this once more, completely and in formal words. It is the one that counts. If something is unclear, write to <{{ site.mail }}>.
+
+## And this website?
+
+It has no trackers and no cookies, and loads nothing from other places. It is hosted by GitHub, who can see your internet address like every web host.
+</div>
+<aside><nav class="onpage" aria-label="On this page"><p>On this page</p><!--list--></nav></aside>
+</div>

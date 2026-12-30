@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}{% if page.url != "/" %} · Attention{% endif %}</title>
+<meta name="description" content="{{ description }}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f8fbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1614" media="(prefers-color-scheme: dark)">
+{% if noindex %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ site.url }}{{ page.url }}">{% endif %}
+<meta property="og:site_name" content="Attention">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="48,213 likes. Mira says skip it. A post on X, marked as distrusted by people you trust.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-128.png">
+<link rel="preload" href="/assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+{% if script %}<script type="module" src="/assets/js/{{ script }}"></script>{% endif %}
+</head>
+<body class="{{ look }}">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+  <a class="brand" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}><img src="/assets/icon.svg" alt="" width="30" height="30">Attention</a>
+  <nav aria-label="Main">
+    {%- for item in nav %}
+    <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% elif item.url in page.url %} aria-current="true"{% endif %}>{{ item.text }}</a>
+    {%- endfor %}
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+{{ content | safe }}
+</main>
+<footer class="foot">
+  <svg class="foot-rings" viewBox="0 0 600 300" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="300" cy="300" r="40"/><circle cx="300" cy="300" r="90"/><circle cx="300" cy="300" r="145"/><circle cx="300" cy="300" r="205"/><circle cx="300" cy="300" r="270"/></g></svg>
+  <div class="foot-in">
+    <p class="foot-say">Spend your attention on people worth hearing.</p>
+    <nav aria-label="Footer">
+      <a href="/start/">Get started</a><a href="/manual/">Manual</a><a href="/stories/">Stories</a><a href="/privacy/">Privacy</a><a href="/relay/">Relay</a><a href="/help/">Help</a>
+      <a href="{{ site.source }}">Source code</a><a href="{{ site.protocol }}/">The protocol beneath</a>
+    </nav>
+    <p class="small">Attention is free and open source, with an MIT license. It is an independent project. X is a trademark of its owner, who has nothing to do with this site. All people and posts shown here are invented. This site has no trackers and no cookies.</p>
+  </div>
+</footer>
+</body>
+</html>

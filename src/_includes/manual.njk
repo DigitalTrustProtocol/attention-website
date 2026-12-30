@@ -1,0 +1,29 @@
+---
+layout: base.njk
+---
+{%- set groups = ["On X", "The side panel", "You", "Your network", "Everything else"] -%}
+{%- macro list(small) -%}
+<p class="group"><a href="/manual/">All functions</a></p>
+{%- for g in groups %}
+<p class="group">{{ g }}</p>
+<ul>{% for m in collections.manual %}{% if m.data.group == g %}<li><a href="{{ m.url }}"{% if m.url == page.url %} aria-current="page"{% endif %}>{{ m.data.short or m.data.title }}</a></li>{% endif %}{% endfor %}</ul>
+{%- endfor %}
+{%- endmacro -%}
+<div class="wrap manual">
+  <nav class="side" aria-label="Manual"><details id="side-menu" open><summary>All pages of the manual</summary><div class="side-in">{{ list() }}</div></details></nav>
+  <script>if (matchMedia('(max-width: 56rem)').matches) document.getElementById('side-menu').open = false; else { const box = document.querySelector('.side-in'), now = box.querySelector('[aria-current]'); if (now) box.scrollTop = now.offsetTop - box.clientHeight / 2 }</script>
+  <article>
+    <h1>{{ title }}</h1>
+    <p class="lead">{{ description }}</p>
+    <div class="prose">
+{{ content | safe }}
+    </div>
+    <nav class="turn" aria-label="Next pages">
+      {%- set before = collections.manual | getPreviousCollectionItem %}{%- set after = collections.manual | getNextCollectionItem %}
+      {%- if before %}<a href="{{ before.url }}"><small>Before</small>{{ before.data.short or before.data.title }}</a>{% endif %}
+      {%- if after %}<a href="{{ after.url }}"><small>Next</small>{{ after.data.short or after.data.title }}</a>{% endif %}
+    </nav>
+  </article>
+  {%- set heads = content | toc %}{% if heads.length > 1 %}
+  <aside><nav class="onpage" aria-label="On this page"><p>On this page</p><ul>{% for h in heads %}<li><a href="#{{ h.id }}">{{ h.text | safe }}</a></li>{% endfor %}</ul></nav></aside>{% endif %}
+</div>

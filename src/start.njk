@@ -1,0 +1,89 @@
+---
+layout: base.njk
+title: Get started
+description: From nothing to the first good advice in about ten minutes. Begin with Demo, where you cannot do anything wrong.
+permalink: /start/
+templateEngineOverride: njk,md
+---
+<div class="wrap page-head"><h1>{{ title }}</h1><p class="lead">{{ description }}</p></div>
+<div class="wrap prose pull">
+
+## 1. Get Attention
+
+{% if status.storeUrl %}
+<p><a class="go" href="{{ status.storeUrl }}">Add Attention to Chrome</a></p>
+
+It works in Chrome and in other browsers that are built on it.
+{% else %}
+**Attention is not in the Chrome Web Store yet.** It is at version {{ status.version }}, and a test with a first group of people is about to start. When it is in the store, there will be a button here.
+
+Until then you can build it yourself. You need [Node.js](https://nodejs.org) 22 or newer, [Git](https://git-scm.com), and Chrome. Open a command line and type:
+
+```sh
+git clone {{ site.source }}
+cd BrowserExtension
+npm install
+npm run build:live
+```
+
+Take care to write `build:live`. The plain `build` is for the developers, and only knows a relay that you cannot reach.
+
+{% steps %}
+1. Open `chrome://extensions` in Chrome.
+2. Turn on **Developer mode** at the top right.
+3. Press **Load unpacked** and choose the folder `dist-live`.
+4. Open the puzzle piece in the toolbar and pin Attention, so that you always see its icon.
+{% endsteps %}
+
+It does not update by itself. For a newer version, run `git pull`, then `npm install` and `npm run build:live` again, and press the round arrow on the card of Attention.
+
+Would you rather wait? Then [play with the timeline on the front page](/). It follows the same rules.
+{% endif %}
+
+## 2. Make a key
+
+{% shot "welcome", "Welcome to Attention. Two buttons: Create my key, and I already have a key.", "" %}
+
+Open X and sign in as you always do. Click the icon of Attention, and the panel opens at the side. Press {% w "start.create" %}. You don't give an email address or a name. [What a key is](/manual/keys/)
+
+## 3. Choose Demo first
+
+{% shot "live-or-demo", "Live or Demo?", "" %}
+
+In {% w "panel.modeDemo" %}, Attention makes up a network from the accounts you see on X. Scroll a little and look around:
+
+- Rest the mouse on a pill after a name.
+- Click the small icon, and trust somebody. Look at what changes.
+- Click a star, and rate a post.
+- Open somebody in the panel, and press {% w "panel.path" %}.
+
+Nothing of it is true, and nothing of it leaves your computer. [More about Demo](/manual/demo/)
+
+## 4. Go live and save your key
+
+At the start of the panel, press {% w "panel.modeLive" %}. The made-up data is gone, and X looks quiet again. That is right: you don't trust anybody yet.
+
+Now press {% w "recovery.save" %} and put the file somewhere safe. It takes ten seconds, and it is the only way back if this computer breaks. [About the recovery file](/manual/recovery-file/)
+
+## 5. Trust the first few people
+
+This is the step that counts. Don't collect many. Three good ones are enough to begin with.
+
+Good people to start with are those who
+
+- know something you don't, and say so when they are not sure;
+- look at a source before they share it;
+- **use Attention themselves.** Only they can give you their advice. Somebody without a key can be trusted, but has nothing to tell you yet.
+
+If you know somebody who fits, open their profile on X and click the small icon after their name. If nobody you know uses it yet, bring one friend. Two people who trust each other are already a network.
+
+[How to trust somebody](/manual/trust/)
+
+## 6. Connect your X account, if you like
+
+People who trust you on X hear you only when your account and your key point to each other. For that, you put your public key in your X bio. It also means that everybody sees your statements come from you, so think about it for a moment. [How to connect](/manual/connect/)
+
+## In the beginning it is quiet
+
+Most people on X will have no mark at first. Attention does not fill the gap with guesses. With every person you trust, and everybody they trust, it gets a little less quiet.
+</div>
