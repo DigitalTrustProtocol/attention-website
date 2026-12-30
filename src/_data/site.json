@@ -1,0 +1,12 @@
+{
+  "name": "Attention",
+  "url": "https://attention.trust.dance",
+  "protocol": "https://dtp.trust.dance",
+  "source": "https://github.com/DigitalTrustProtocol/BrowserExtension",
+  "issues": "https://github.com/DigitalTrustProtocol/BrowserExtension/issues",
+  "newIssue": "https://github.com/DigitalTrustProtocol/BrowserExtension/issues/new",
+  "security": "https://github.com/DigitalTrustProtocol/BrowserExtension/security/advisories/new",
+  "policy": "https://digitaltrustprotocol.github.io/BrowserExtension/privacy.html",
+  "repo": "https://github.com/DigitalTrustProtocol/attention-website",
+  "mail": "attention@trust.dance"
+}

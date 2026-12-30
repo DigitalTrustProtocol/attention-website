@@ -1,0 +1,490 @@
+{
+ "note": "Invented people. Any likeness is chance.",
+ "start": [
+  "mira",
+  "jonas",
+  "aiko"
+ ],
+ "people": [
+  {
+   "key": "robin",
+   "name": "Robin Vale",
+   "handle": "robin_example",
+   "bio": "Reads more than is good for anyone."
+  },
+  {
+   "key": "mira",
+   "name": "Mira Holt",
+   "handle": "mira_example",
+   "bio": "Teaches physics. Grows too many tomatoes.",
+   "blue": true
+  },
+  {
+   "key": "jonas",
+   "name": "Jonas Brandt",
+   "handle": "jonas_example",
+   "bio": "Local news, by bicycle."
+  },
+  {
+   "key": "aiko",
+   "name": "Aiko Tan",
+   "handle": "aiko_example",
+   "bio": "Batteries, mostly. Birds on Sundays.",
+   "blue": true
+  },
+  {
+   "key": "priya",
+   "name": "Priya Nair",
+   "handle": "priya_example",
+   "bio": "Nurse. Reads the study, not only the headline."
+  },
+  {
+   "key": "tomas",
+   "name": "Tomas Vidal",
+   "handle": "tomas_example",
+   "bio": "Old maps and older bridges."
+  },
+  {
+   "key": "lena",
+   "name": "Lena Fisk",
+   "handle": "lena_example",
+   "bio": "Open source. Closed laptop at five."
+  },
+  {
+   "key": "omar",
+   "name": "Omar Idris",
+   "handle": "omar_example",
+   "bio": "Weather, explained slowly."
+  },
+  {
+   "key": "greta",
+   "name": "Greta Olsen",
+   "handle": "greta_example",
+   "bio": "I read the budget so you can sleep."
+  },
+  {
+   "key": "miracle",
+   "name": "Miracle Battery Daily",
+   "handle": "miracle_example",
+   "bio": "The future they do not want you to see.",
+   "blue": true
+  },
+  {
+   "key": "breaking",
+   "name": "Breaking 24/7",
+   "handle": "breaking_example",
+   "bio": "First. Always first.",
+   "blue": true
+  },
+  {
+   "key": "ned",
+   "name": "Ned Ashby",
+   "handle": "ned_example",
+   "bio": "New here."
+  },
+  {
+   "key": "kai",
+   "name": "Kai Winter",
+   "handle": "kai_example",
+   "bio": "Harbor, coffee, gulls."
+  },
+  {
+   "key": "poet",
+   "name": "Leadership Poems",
+   "handle": "poet_example",
+   "bio": "Ten lessons a day."
+  },
+  {
+   "key": "socks",
+   "name": "Soft Socks Co.",
+   "handle": "socks_example",
+   "bio": "Socks. Soft ones."
+  }
+ ],
+ "posts": [
+  {
+   "n": 1,
+   "who": "miracle",
+   "min": 24,
+   "text": "This new battery charges in 9 seconds and lasts 40 years. Car makers are FURIOUS. Share before they delete it!!",
+   "reply": 2104,
+   "repost": 11902,
+   "like": 48213,
+   "art": "battery"
+  },
+  {
+   "n": 2,
+   "who": "tomas",
+   "min": 41,
+   "text": "Found it. The map from 1783 shows a second bridge, where everybody says there never was one. I walked down this morning, and the stones are still in the river.",
+   "reply": 2,
+   "repost": 1,
+   "like": 6,
+   "art": "bridge"
+  },
+  {
+   "n": 3,
+   "who": "priya",
+   "min": 58,
+   "text": "The study behind “lemon water cures everything” had 11 people in it. Eleven. I have more people in my kitchen on a Sunday.",
+   "reply": 9,
+   "repost": 21,
+   "like": 84
+  },
+  {
+   "n": 4,
+   "who": "breaking",
+   "min": 63,
+   "text": "BREAKING: the city is about to BAN bicycles. More soon.",
+   "reply": 1893,
+   "repost": 4410,
+   "like": 9870
+  },
+  {
+   "n": 5,
+   "who": "socks",
+   "min": 70,
+   "text": "Your feet called. They want better socks.",
+   "reply": 3,
+   "repost": 1,
+   "like": 58,
+   "ad": 1,
+   "art": "socks"
+  },
+  {
+   "n": 6,
+   "who": "jonas",
+   "min": 77,
+   "text": "Council meeting, the short version: the library stays open, the parking lot becomes a park, and the coffee was terrible.",
+   "reply": 6,
+   "repost": 9,
+   "like": 37
+  },
+  {
+   "n": 7,
+   "who": "ned",
+   "min": 85,
+   "text": "Does anybody know a good bike repair shop near the harbor?",
+   "reply": 1,
+   "repost": 0,
+   "like": 2
+  },
+  {
+   "n": 8,
+   "who": "aiko",
+   "min": 96,
+   "text": "Day 212 of the cell test. Still at 94 percent. Boring is good.",
+   "reply": 4,
+   "repost": 3,
+   "like": 19,
+   "art": "chart"
+  },
+  {
+   "n": 9,
+   "who": "poet",
+   "min": 120,
+   "text": "10 lessons my grandfather taught me about leadership. Number 7 made me cry.",
+   "reply": 612,
+   "repost": 3120,
+   "like": 22400
+  },
+  {
+   "n": 10,
+   "who": "mira",
+   "min": 131,
+   "text": "Homework for tonight: drop a grape and a melon from the same height. Bring a towel.",
+   "reply": 14,
+   "repost": 18,
+   "like": 112
+  },
+  {
+   "n": 11,
+   "who": "kai",
+   "min": 150,
+   "text": "Good morning to everyone except the gull that took my sandwich.",
+   "reply": 5,
+   "repost": 2,
+   "like": 23
+  },
+  {
+   "n": 12,
+   "who": "lena",
+   "min": 171,
+   "text": "We removed 4,000 lines of code today and nobody noticed. Best release so far.",
+   "reply": 8,
+   "repost": 11,
+   "like": 64
+  },
+  {
+   "n": 13,
+   "who": "omar",
+   "min": 190,
+   "text": "The storm turns north tonight. You can bring in the laundry slowly.",
+   "reply": 2,
+   "repost": 6,
+   "like": 31,
+   "art": "storm"
+  },
+  {
+   "n": 14,
+   "who": "greta",
+   "min": 214,
+   "text": "The budget has 212 pages. I read it. The interesting part is on page 187.",
+   "reply": 11,
+   "repost": 17,
+   "like": 45
+  },
+  {
+   "n": 15,
+   "who": "miracle",
+   "min": 240,
+   "text": "Doctors HATE this phone charger.",
+   "reply": 310,
+   "repost": 900,
+   "like": 5120
+  },
+  {
+   "n": 16,
+   "who": "kai",
+   "min": 262,
+   "text": "The gull is back. It brought a friend.",
+   "reply": 3,
+   "repost": 1,
+   "like": 41
+  },
+  {
+   "n": 17,
+   "who": "aiko",
+   "min": 288,
+   "text": "Two kingfishers before breakfast. The batteries can wait.",
+   "reply": 1,
+   "repost": 0,
+   "like": 27
+  },
+  {
+   "n": 18,
+   "who": "jonas",
+   "min": 310,
+   "text": "The second bridge story is real. I went to see it with Tomas. Wet shoes, good day.",
+   "reply": 7,
+   "repost": 12,
+   "like": 49
+  }
+ ],
+ "claims": [
+  {
+   "who": "mira",
+   "about": "priya",
+   "value": 1,
+   "why": "Checks the source before she posts."
+  },
+  {
+   "who": "mira",
+   "about": "aiko",
+   "value": 1,
+   "why": ""
+  },
+  {
+   "who": "mira",
+   "about": "breaking",
+   "value": 1,
+   "why": ""
+  },
+  {
+   "who": "mira",
+   "about": "miracle",
+   "value": -1,
+   "why": "Sells hope, not batteries."
+  },
+  {
+   "who": "jonas",
+   "about": "tomas",
+   "value": 1,
+   "why": "Walked the river with him. He knows his maps."
+  },
+  {
+   "who": "jonas",
+   "about": "mira",
+   "value": 1,
+   "why": ""
+  },
+  {
+   "who": "jonas",
+   "about": "breaking",
+   "value": -1,
+   "why": "Wrote about a meeting that never took place."
+  },
+  {
+   "who": "jonas",
+   "about": "greta",
+   "value": 1,
+   "why": "Reads every page."
+  },
+  {
+   "who": "aiko",
+   "about": "lena",
+   "value": 1,
+   "why": "Careful with other people’s data."
+  },
+  {
+   "who": "aiko",
+   "about": "priya",
+   "value": 1,
+   "why": ""
+  },
+  {
+   "who": "aiko",
+   "about": "miracle",
+   "value": -1,
+   "why": "No data, no lab, no name."
+  },
+  {
+   "who": "aiko",
+   "about": "jonas",
+   "value": 1,
+   "why": ""
+  },
+  {
+   "who": "priya",
+   "about": "omar",
+   "value": 1,
+   "why": "His forecasts are honest about what he does not know."
+  },
+  {
+   "who": "priya",
+   "about": "mira",
+   "value": 1,
+   "why": ""
+  },
+  {
+   "who": "lena",
+   "about": "poet",
+   "value": -1,
+   "why": "The same text under three other names."
+  },
+  {
+   "who": "lena",
+   "about": "aiko",
+   "value": 1,
+   "why": ""
+  },
+  {
+   "who": "tomas",
+   "about": "kai",
+   "value": 1,
+   "why": "Good eyes on the harbor."
+  },
+  {
+   "who": "tomas",
+   "about": "jonas",
+   "value": 1,
+   "why": ""
+  },
+  {
+   "who": "greta",
+   "about": "tomas",
+   "value": 1,
+   "why": ""
+  }
+ ],
+ "ratings": [
+  {
+   "who": "mira",
+   "post": 1,
+   "score": 20,
+   "label": "misleading",
+   "why": "The photo is an ordinary power bank."
+  },
+  {
+   "who": "aiko",
+   "post": 1,
+   "score": 0,
+   "label": "spam",
+   "why": "Nine seconds would melt the cable."
+  },
+  {
+   "who": "jonas",
+   "post": 2,
+   "score": 100,
+   "label": "insightful",
+   "why": "I saw the stones myself."
+  },
+  {
+   "who": "mira",
+   "post": 3,
+   "score": 100,
+   "label": "insightful",
+   "why": ""
+  },
+  {
+   "who": "aiko",
+   "post": 3,
+   "score": 80,
+   "label": "genuine",
+   "why": ""
+  },
+  {
+   "who": "jonas",
+   "post": 4,
+   "score": 20,
+   "label": "misleading",
+   "why": "I was at the meeting. Nobody said this."
+  },
+  {
+   "who": "mira",
+   "post": 6,
+   "score": 80,
+   "label": "genuine",
+   "why": ""
+  },
+  {
+   "who": "mira",
+   "post": 8,
+   "score": 100,
+   "label": "insightful",
+   "why": "This is what a real test looks like."
+  },
+  {
+   "who": "lena",
+   "post": 9,
+   "score": 40,
+   "label": "ai-slop",
+   "why": ""
+  },
+  {
+   "who": "aiko",
+   "post": 10,
+   "score": 80,
+   "label": "funny",
+   "why": ""
+  },
+  {
+   "who": "priya",
+   "post": 13,
+   "score": 80,
+   "label": "genuine",
+   "why": ""
+  },
+  {
+   "who": "tomas",
+   "post": 11,
+   "score": 60,
+   "label": "funny",
+   "why": ""
+  },
+  {
+   "who": "jonas",
+   "post": 14,
+   "score": 100,
+   "label": "insightful",
+   "why": ""
+  },
+  {
+   "who": "aiko",
+   "post": 12,
+   "score": 60,
+   "label": "funny",
+   "why": ""
+  }
+ ]
+}
