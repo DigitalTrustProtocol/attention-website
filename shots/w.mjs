@@ -7,5 +7,5 @@ try {
   async function back() { await p.reload(); await wait(1200) }
   await p.setViewportSize({ width: 400, height: 620 }); await click('Create my key'); await wait(1500); await c.shot('w-mode')
   await p.getByText('Made-up data').click(); await wait(5000); await p.setViewportSize({ width: 400, height: 560 }); await c.shot('d-home')
-  await p.setViewportSize({ width: 400, height: 700 }); await c.user('priya'); await wait(500); await c.shot('d-imp1'); await click('Impersonate'); await c.shot('d-imp2')
+  await p.setViewportSize({ width: 400, height: 700 }); await c.user('priya'); await wait(500); await c.shot('d-imp1'); await click('View as'); await c.shot('d-imp2')
 } catch (e) { console.log('w', e.message.slice(0, 600)); await c.shot('w-err') } finally { await c.stop() } process.exit()

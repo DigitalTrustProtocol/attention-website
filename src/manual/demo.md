@@ -1,5 +1,5 @@
 ---
-title: Demo and Impersonate
+title: Demo and View as
 description: Try everything without a single word of it leaving your computer. This is the best way to start.
 group: You
 order: 14
@@ -24,19 +24,19 @@ Everything. Trust people, rate posts, turn on filters, look at Path and Graph. T
 
 One thing is real even here: [reporting a problem](/manual/report/). The page tells you so.
 
-## Impersonate: look through other eyes
+## View as: look through other eyes
 
-{% shot "impersonate", "The panel of Priya Nair in Demo mode. At the top right is the button Impersonate.", "" %}
+{% shot "impersonate", "The panel of Priya Nair in Demo mode. At the top right is the button View as.", "" %}
 
 Two people get different answers about the same account. In Demo you can see that for yourself:
 
 {% steps %}
 1. Open an X user in the panel and press {% w "panel.subjectHeader.impersonate" %}.
-2. You are now that person. All marks on X change to what *they* would see, and what you say, they say.
+2. You now look as that person. All marks on X change to what *they* would see. If you trust or rate, the demo counts it as theirs.
 3. Press {% w "panel.subjectHeader.revertImpersonation" %} to be yourself again.
 {% endsteps %}
 
-It is also a quick way to understand distrust: be somebody, distrust an account, go back, and see what reaches you.
+It is also a quick way to understand distrust: view as somebody, distrust an account, go back, and see what reaches you.
 
 ## Back to real life
 
