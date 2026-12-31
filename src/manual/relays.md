@@ -27,11 +27,13 @@ If you build Attention from the source code, take care to [use the right command
 4. **R** means that Attention reads from it, **W** that it writes to it. Click them to change that.
 {% endsteps %}
 
+A relay at home, on your own computer or network, often has an address that starts with *ws://*. You can use it, but the connection is not encrypted: others on the way can read what you ask for and send. Attention warns you about it, before you add it and for as long as you use it.
+
 The dot in front of the address is green when the relay answers. Below it you read when it last did.
 
 ## Tell others where you are
 
-{% w "network.publishList" %} sends the list of your relays to the relays themselves. That is worth doing if you use unusual ones: people who trust you then know where to look. Attention also asks up to eight relays that people in your network have named in this way.
+{% w "network.publishList" %} sends the list of your relays to the relays themselves. That is worth doing if you use unusual ones: people who trust you then know where to look. Relays at home and those without encryption are left out of the list, because nobody else can use them. Attention also asks up to eight relays that people in your network have named in this way.
 
 {% sees "public" %}
 What you send to a relay is public, and a relay can keep it as long as it wants. The people who run it can also see your internet address, like every website you visit.
