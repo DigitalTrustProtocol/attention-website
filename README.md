@@ -56,6 +56,8 @@ appears on the front page, under Get started, and in the answers, and the instru
   node pics.mjs        # cuts them to size and puts them into the site. Names after it: only those
   ```
 
+  `node store.mjs` takes the five pictures for the Chrome Web Store and puts them into the repository of the extension.
+
   The invented people, their posts, and what they say are in `shots/world.mjs`; `node export.mjs ..` gives the site the same.
 
 ## License
