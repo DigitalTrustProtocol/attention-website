@@ -26,7 +26,7 @@ npm install
 npm run build:live
 ```
 
-Take care to write `build:live`. The plain `build` is for the developers, and only knows a relay that you cannot reach.
+Take care to write `build:live`. The plain `build` is for the developers, and knows only the relay of this project.
 
 {% steps %}
 1. Open `chrome://extensions` in Chrome.
@@ -42,9 +42,11 @@ Would you rather wait? Then [play with the timeline on the front page](/). It fo
 
 ## 2. Make a key
 
-{% shot "welcome", "Welcome to Attention. Two buttons: Create my key, and I already have a key.", "" %}
+{% shot "welcome", "Before you start: what Attention reads, and what becomes public. Three buttons: Agree and create my key, Agree, I already have a key, and Not now.", "" %}
 
-Open X and sign in as you always do. Click the icon of Attention, and the panel opens at the side. Press {% w "start.create" %}. You don't give an email address or a name. [What a key is](/manual/keys/)
+Open X and sign in as you always do. Click the icon of Attention, and the panel opens at the side. It first tells you what Attention reads and what others can see. Before you agree, it reads nothing and asks nobody.
+
+Press {% w "start.agreeCreate" %}. You don't give an email address or a name. [What a key is](/manual/keys/)
 
 ## 3. Choose Demo first
 
@@ -52,7 +54,7 @@ Open X and sign in as you always do. Click the icon of Attention, and the panel 
 
 In {% w "panel.modeDemo" %}, Attention makes up a network from the accounts you see on X. Scroll a little and look around:
 
-- Rest the mouse on a pill after a name.
+- Rest the mouse on a pill after a name, or on a star. You see who said it, and why.
 - Click the small icon, and trust somebody. Look at what changes.
 - Click a star, and rate a post.
 - Open somebody in the panel, and press {% w "panel.path" %}.

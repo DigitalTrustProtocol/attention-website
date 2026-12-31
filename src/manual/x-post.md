@@ -19,7 +19,7 @@ Click the left side of a post on X, where the colored line is, or the number bes
 2. **The answer**: {% w "panel.subjectHeader.rated" %} and the average, or {% w "panel.post.notRated" %}.
 3. {% w "panel.curate.rate" %} for [your own rating](/manual/rate/).
 4. **The table of stars.** Click a row to see only those ratings.
-5. **The ratings**, with the word and the note each person chose.
+5. **The ratings**, with the word and the note each person chose. After your own rating, the others are still in the list.
 
 {% sees "private" %}
 To show you the post again, Attention keeps the text and the addresses of the pictures of posts that you open or rate, only in this browser. They are never sent to a relay. Posts of protected accounts are not kept.

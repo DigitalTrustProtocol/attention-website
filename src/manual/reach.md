@@ -21,6 +21,8 @@ Open the gear and choose {% w "settings.graph" %}. If you are new here, leave ev
 
 More steps give more answers, from people you know less and less. The nearest answer always wins, so a distant voice never drowns out a close one.
 
+The number counts for people, posts, and notes alike. If you raise it, Attention fetches what is missing by itself, and that can take a moment. If you lower it, X shows less at once.
+
 ## Green, yellow, red
 
 {% w "settings.graph.followTrust" %} has two limits. From **75%** trust it is green, below **25%** it is red, and between them it is yellow. The same limits color the ratings, and they decide what [is hidden](/manual/hide/).

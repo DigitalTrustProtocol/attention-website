@@ -48,6 +48,15 @@ appears on the front page, under Get started, and in the answers, and the instru
 - `npm run words` fetches its language file again. Then `npm run check`.
 - The pictures are in `src/assets/shots/light` and `dark`, with the same names. They are screenshots of the real
   extension at double size, on a stand-in for X. **Never take one with real people, real posts, or a real key.**
+- `shots/` takes them again. It needs the extension beside this repository, built with `npm run build`:
+
+  ```sh
+  cd shots && npm install
+  bash all.sh          # every scene, light and dark, about four minutes. Nothing reaches the internet
+  node pics.mjs        # cuts them to size and puts them into the site. Names after it: only those
+  ```
+
+  The invented people, their posts, and what they say are in `shots/world.mjs`; `node export.mjs ..` gives the site the same.
 
 ## License
 

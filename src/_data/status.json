@@ -2,7 +2,7 @@
   "_readme": "What is true today. When Attention is in the Chrome Web Store, put the address in storeUrl. When the project's relay is open to everybody, set relayOpen to true. All pages follow.",
   "version": "0.1.0",
   "storeUrl": "",
-  "relayOpen": false,
+  "relayOpen": true,
   "relay": "wss://relay.trust.dance",
   "publicRelays": ["wss://relay.primal.net", "wss://nos.lol", "wss://relay.nostr.net", "wss://nostr-01.yakihonne.com"],
   "short": "Version 0.1.0. A test with a first group of people is about to start."

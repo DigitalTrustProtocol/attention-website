@@ -4,7 +4,7 @@ description: A relay is a small post office. You hand in what you say, and other
 group: Your network
 order: 17
 ---
-{% shot "network", "The page Network with one active relay, a field to add another one, and the button Publish list.", "In this picture the relay of the project answers. For you it does so once it is open." %}
+{% shot "network", "The page Network with one active relay, a field to add another one, and the button Publish list.", "" %}
 
 ## Why there are several
 
@@ -16,7 +16,7 @@ Attention starts with these:
 {% for r in status.publicRelays %}- <code>{{ r }}</code>
 {% endfor %}
 
-If you build Attention from the source code, take care to [use the right command](/start/). The other one is for development, and knows only a relay you cannot reach.
+If you build Attention from the source code, take care to [use the right command](/start/). The other one is for development, and knows only the first of these.
 
 ## Add one, or turn one off
 

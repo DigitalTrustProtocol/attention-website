@@ -5,12 +5,12 @@ short: Trust or distrust
 group: On X
 order: 2
 ---
-{% shot "dialog", "The window for Priya Nair: a field for an optional note, the box Delegate, and the buttons Trust, Neutral, and Distrust.", "" %}
+{% shot "dialog", "The window for Priya Nair. At the top is what Mira Holt wrote about her: Checks the source before she posts. Below: a field for an optional note, the box Delegate, and the buttons Trust, Neutral, and Distrust.", "" %}
 
 ## Step by step
 
 {% steps %}
-1. Click the small icon after a name on X. In the side panel, press {% w "content.dialog.answer" %}
+1. Click the small icon after a name on X. In the side panel, press {% w "content.dialog.answer" %} At the top you read what [people near you wrote](/manual/marks/#what-people-wrote).
 2. If you like, write why. The note has room for 144 characters, and it is public.
 3. Press {% w "content.card.trust" %}, {% w "content.card.neutral" %}, or {% w "content.card.distrust" %}. That is your answer, and it counts at once.
 {% endsteps %}

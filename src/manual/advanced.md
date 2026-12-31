@@ -24,9 +24,9 @@ Open the gear and choose {% w "settings.cockpit" %}. A page with tabs opens. It 
 | --- | --- | --- |
 | {% w "security.deleteAll" %} | Keys, accounts, data, and settings | Nothing |
 | {% w "security.deleteKeys" %} | Your keys | The data |
-| {% w "security.deleteCache" %} | The data. It is fetched again | Your keys |
+| {% w "security.deleteCache" %} | The data. It is fetched again | Your keys, and what is not sent yet |
 
-Type *DELETE ME* to confirm. This cannot be undone, so [save the recovery file](/manual/recovery-file/) first.
+Type *DELETE ME* to confirm. This cannot be undone, so [save the recovery file](/manual/recovery-file/) first. If something of yours has not been sent to any relay yet, the page tells you how much would be lost.
 
 {% sees "both" %}
 This deletes what is on your computer. What you have published stays on the relays. Take your statements back *before* you delete the key: without it, nobody can.

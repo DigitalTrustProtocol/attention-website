@@ -20,7 +20,7 @@ Open the gear and choose {% w "settings.problems" %}. A page of its own opens.
 1. Press {% w "problems.new" %}.
 2. Write what you did, what happened, and what you expected. The first line becomes the title.
 3. {% w "problems.similar" %} shows known problems with the same words. If yours is there, add a comment instead.
-4. Leave {% w "problems.withDetails" %} ticked if you can. Open {% w "problems.technical" %} to read exactly what is sent: version, browser, settings, and whether your relays answer. Never a key, a name, or a post.
+4. Leave {% w "problems.withDetails" %} ticked if you can. Open {% w "problems.technical" %} to read exactly what is sent: version, browser, settings, whether your relays answer, and whether Attention still finds its way around X. Never a key, a name, or a post.
 5. Press {% w "problems.send" %}.
 {% endsteps %}
 

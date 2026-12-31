@@ -36,7 +36,8 @@ A switch hides a post when the answer about the author **or** the rating of the 
 
 - **Ads are never hidden.** They keep their place and get the same marks as every post.
 - **The first posts can still be there.** When you open or reload a page, X shows the first posts before Attention knows the authors. It looks them up and hides them from then on, while you scroll.
-- It works in your timeline, on profiles, in lists, and in search results. On the page of a single post, all answers stay.
+- It works in every list of posts: your timeline, profiles with all their tabs, lists, and search results. On the page of a single post, all answers stay.
+- **Your own posts always stay.** A repost is hidden because of who wrote it, or because of who shared it.
 - After you turn a switch off, reload X to get the posts back.
 - There is no list yet of what was hidden, and why. We know that this is missing, because hidden should never mean secret.
 

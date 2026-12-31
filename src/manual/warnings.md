@@ -40,6 +40,19 @@ You see this when somebody in your network has made 1,000 statements or more in 
 | {% w "panel.volume.keepNewest" %} | You get the newest 2,000 of each kind. That is also what happens if you don't answer |
 | {% w "panel.curate.distrust" %} | Attention stops listening to this person |
 
+## “X has changed something”
+
+{% shot "page-fault", "A notice at the top of the panel: X has changed something. Attention can't read who wrote the posts, so marks may be missing. Two buttons: Check for update, and Report a problem.", "" %}
+
+Attention lives on a page that belongs to somebody else. X can rebuild it any day, and then marks may be missing. So Attention looks after each start of the page whether it still finds the posts, their authors, and the places for its marks. When that fails twice in a row, you read it here, and the icon in the toolbar shows an exclamation mark.
+
+| You press | What happens |
+| --- | --- |
+| {% w "panel.pageFault.check" %} | Chrome looks for a newer version. This works when you have Attention from the store |
+| {% w "settings.problems" %} | You [tell us about it](/manual/report/), and we can repair it |
+
+When X works again, or a new version does, the notice goes away by itself.
+
 ## “Your network is still loading”
 
 Right after the start, Attention may not have heard everybody yet. While you read this, an answer can still change.

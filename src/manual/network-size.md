@@ -8,7 +8,7 @@ Open the gear and choose {% w "settings.dataSync" %}. You can use Attention for 
 
 ## The size of your network
 
-{% shot "network-size", "Size of your network: most people 2000, most claims 50000. You have all 8 people found so far, with 46 claims.", "" %}
+{% shot "network-size", "Size of your network: most people 2000, most claims 50000. You have everybody found so far, and below it stands how many people and claims that is.", "" %}
 
 A network grows quickly. If everybody trusts fifty people, four steps are already more than a computer can hold. So there are two limits:
 
@@ -20,6 +20,8 @@ A network grows quickly. If everybody trusts fifty people, four steps are alread
 A **claim** is one statement: one trust, one rating, one confirmation. Everybody you trust yourself is always included. After them, the nearest people come first. Below the fields you read how many you have, and whether a limit was reached.
 
 Higher numbers need more memory, and Attention starts more slowly.
+
+**Only what can count is fetched.** With {% w "settings.graph.degree" %} at 4, you get answers *about* people four steps away. What those people say themselves would be a fifth step, so it stays where it is. Of them Attention only asks which X account is theirs.
 
 ## How it fetches
 

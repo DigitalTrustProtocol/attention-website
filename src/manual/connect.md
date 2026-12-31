@@ -22,10 +22,13 @@ Your key signs what you say. But the people who trust you know you from X. Until
 2. {% w "account.statusBackup" %}: [save it](/manual/recovery-file/), if you have not done it yet.
 3. {% w "account.statusBio" %}: press {% w "account.updateBio" %}. Attention shows you your bio with the key added.
 4. Press {% w "bio.copyText" %}, open your profile on X, paste it into the bio, and save.
-5. Come back and press {% w "bio.checkAgain" %}. When Attention sees the key in your saved bio, your key confirms the account by itself.
+5. Come back and press {% w "bio.checkAgain" %}. When Attention sees the key in your saved bio, it asks {% w "bio.confirmTitle" %}
+6. Press {% w "bio.confirm" %}. Now your key says the same as your bio, and both sides point to each other.
 {% endsteps %}
 
 {% shot "bio", "The page Update bio with three steps: why, copy the new bio, and check it.", "" %}
+
+{% shot "bio-confirm", "Your X bio looks good. Is this your account? Confirm publicly that this account is yours. A button: Yes, confirm publicly.", "Nothing is said in public before you press this button." %}
 
 Attention never changes your bio. You do that yourself on X. A bio has room for 160 characters and the key needs 63, so you may have to shorten your text.
 
@@ -37,9 +40,11 @@ Open the gear and choose {% w "settings.bindings" %}. You see every X account yo
 
 ## Undo it
 
-Press {% w "account.unbindFromX" %}. Attention shows you your bio without the key, so you can copy it to X, and your key takes the confirmation back. Your keys stay.
+Press {% w "account.unbindFromX" %}. Attention shows you your bio without the key, so you can copy it to X, and your key takes the confirmation back. Your keys stay, and the account stays disconnected until you connect it again.
 
-If you don't want your key to confirm by itself, turn off {% w "settings.dataSync.autoSelfBind" %} under {% w "settings.dataSync" %}.
+## Do you have many accounts?
+
+If you would rather not be asked each time, turn on {% w "settings.dataSync.autoSelfBind" %} under {% w "settings.dataSync" %}. Then your key confirms as soon as Attention sees it in your bio. It is off at the start.
 
 {% sees "public" %}
 Your bio is public, and so is the confirmation by your key. After you disconnect, others can still have a copy from before.

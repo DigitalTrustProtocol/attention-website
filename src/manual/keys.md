@@ -10,26 +10,28 @@ A key is a pair. The **secret** part signs what you say. The **public** part, wh
 
 ## Make your first key
 
-{% shot "welcome", "Welcome to Attention. You need a key to say who you trust. Two buttons: Create my key, and I already have a key.", "" %}
+{% shot "welcome", "Before you start: what Attention reads, and what becomes public. Three buttons: Agree and create my key, Agree, I already have a key, and Not now.", "" %}
 
 {% steps %}
 1. Open X, sign in there as usual, and click the icon of Attention.
 2. Choose your language.
-3. Press {% w "start.create" %}. That is all. There is no form.
+3. Read what Attention looks at and what becomes public, and press {% w "start.agreeCreate" %}. That is all. There is no form.
 4. Choose between [Live and Demo](/manual/demo/).
 {% endsteps %}
+
+Before you agree, Attention reads nothing on X and asks no relay. {% w "start.notNow" %} leaves it like that.
 
 ## Bring a key you already have
 
 {% shot "have-key", "Four ways: I have a recovery file, Import Key or Backup, Email and Password, and Show advanced options.", "" %}
 
-Press {% w "start.haveKey" %} and choose:
+Press {% w "start.agreeHaveKey" %} and choose:
 
 | Choice | For |
 | --- | --- |
 | {% w "recovery.have" %} | The file you once saved from Attention |
 | {% w "wizard.importKeyBackup" %} | A secret key from another Nostr app: *nsec*, *ncryptsec*, or 12 or 24 words |
-| {% w "wizard.credentialMethod" %} | A key that is calculated from an email address, a password, and a PIN. The same three always give the same key. Nothing is stored anywhere, but whoever guesses them has your key. The password needs at least 12 characters |
+| {% w "wizard.credentialMethod" %} | A key that is calculated from an email address, a password, and a PIN. The same three always give the same key. Nothing is stored anywhere, but whoever guesses them has your key. The password needs at least 12 characters. For a new key you type password and PIN twice |
 | {% w "wizard.showAdvancedSetup" %} | A new key with a recovery phrase of 12 words, or {{ "wizard.watchOnly" | word }}: look through the eyes of somebody's public key, without being able to say anything |
 
 ## More than one key

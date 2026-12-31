@@ -1,2 +1,7 @@
 node_modules/
 _site/
+# What the picture tools make on the way
+shots/out/
+shots/out-dark/
+shots/look/
+shots/package-lock.json

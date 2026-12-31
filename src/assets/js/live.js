@@ -1,5 +1,5 @@
 // The living timeline on the front page. The same calculation as in the extension, on invented people.
-import { pill, rated, stars, verdict, walk } from './walk.js'
+import { others, pill, rated, stars, verdict, walk } from './walk.js'
 
 const $ = (s, from = document) => from.querySelector(s), $$ = (s, from = document) => [...from.querySelectorAll(s)]
 const world = JSON.parse($('#world').textContent), people = Object.fromEntries(world.people.map((p) => [p.key, p]))
@@ -80,7 +80,8 @@ const head = (img, title, badge, tone) => {
   text.dataset.verdict = tone; text.append(el('b', { id: 'say-name', textContent: title }), el('br'), el('span', { className: 'pill', textContent: badge }))
   close.append(el('button', { className: 'close', ariaLabel: 'Close', textContent: '✕' })); top.append(img, text, close); return top
 }
-const reasons = (says, words) => el('ul', { className: 'why' }, ...says.filter((s) => people[s.who]).map((s) => el('li', {}, face(s.who, 26), el('span', {}, el('b', { textContent: first(s.who) }), ` ${words(s)}`, ...(s.why ? [el('br'), el('i', { textContent: `“${s.why}”` })] : [])))))
+const reasons = (says, words) => el('ul', { className: 'why' }, ...says.filter((s) => people[s.who]).map((s) => el('li', {}, face(s.who, 26), el('span', {}, el('b', { textContent: first(s.who) }), el('small', { textContent: ` ${s.degree}°` }), ` ${words(s)}`, ...(s.why ? [el('br'), el('i', { textContent: `“${s.why}”` })] : [])))))
+const said = (says, words, none) => says.length ? [reasons(says, words)] : none ? [el('p', { className: 'why', textContent: none })] : []
 const note = () => el('p', { className: 'note', textContent: 'Only a game here. In Attention, your answer is public.' })
 
 function askTrust(key) {
@@ -89,7 +90,8 @@ function askTrust(key) {
     const b = el('button', { type: 'button', textContent: text, onclick: () => { mine[key] = value; dialog.close(); changed(key) } }); b.dataset.say = value; b.setAttribute('aria-pressed', mine[key] === value); row.append(b)
   }
   dialog.replaceChildren(head(face(key, 48), people[key].name, pill(a) || 'No connection', a?.verdict ?? 'none'),
-    a?.own == null && a ? reasons(a.says, (s) => (s.value === 1 ? 'trusts them.' : 'distrusts them.')) : el('p', { className: 'why', textContent: a ? 'This is your own answer.' : 'Nobody you trust has said anything about them.' }), row,
+    ...(a?.own != null ? [el('p', { className: 'why', textContent: 'This is your own answer. It comes before all others.' })] : []),
+    ...said(others(world.claims.filter((s) => s.about === key), answers), (s) => (s.value === 1 ? 'trusts them.' : 'distrusts them.'), a ? '' : 'Nobody you trust has said anything about them.'), row,
     el('button', { type: 'button', className: 'take', textContent: 'Retract my statement', hidden: mine[key] == null, onclick: () => { delete mine[key]; dialog.close(); changed(key) } }), note())
   dialog.showModal()
 }
@@ -99,7 +101,7 @@ function askRating(n, who) {
   const set = (score) => { if (score == null) delete myRatings[n]; else myRatings[n] = score; dialog.close(); draw(); show('people'); tell(score == null ? 'You took back your rating.' : 'You rated the post. People who trust you would now see it.') }
   for (const [text, score] of LABELS) { const b = el('button', { type: 'button', onclick: () => set(score) }, el('span', { textContent: text }), el('span', { textContent: `${score / 20}★` })); b.style.color = `var(--${{ trusted: 'good', mixed: 'mix', distrusted: 'bad' }[verdict(score)]})`; b.setAttribute('aria-pressed', myRatings[n] === score); grid.append(b) }
   dialog.replaceChildren(head(face(who, 48), 'Rate this post', r.score == null ? 'Not rated yet' : `${r.own ? 'Rated by you' : 'Rated'} ${stars(r.score)} ★`, verdict(r.score)),
-    reasons(r.says, (s) => `gave it ${s.score / 20}★`), grid, el('button', { type: 'button', className: 'take', textContent: 'Retract my rating', hidden: myRatings[n] == null, onclick: () => set(null) }), note())
+    ...said(others(world.ratings.filter((s) => s.post === n), answers), (s) => `gave it ${s.score / 20}★`), grid, el('button', { type: 'button', className: 'take', textContent: 'Retract my rating', hidden: myRatings[n] == null, onclick: () => set(null) }), note())
   dialog.showModal()
 }
 

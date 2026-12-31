@@ -38,16 +38,31 @@ The icon stays gray as long as you have not given an answer yourself. After that
 
 ## Point and click
 
-{% shot "score-card", "The card that opens at the pill: Distrusted, two steps away, 0 percent, Trust 0, Distrust 2, and a button Trust or distrust.", "Rest the mouse on the pill, and you see the count behind the answer." %}
+{% shot "score-card", "The card that opens at the pill: Distrusted, two steps away. Trust 0, Distrust 2. Mira Holt writes: Sells hope, not batteries. Aiko Tan writes: No data, no lab, no name.", "Rest the mouse on the pill, and you see who said it, and why.", "card" %}
 
 | You do | You get |
 | --- | --- |
-| Rest the mouse on the pill | A small card with the count |
+| Rest the mouse on the pill | A small card with the count, and what people wrote |
+| Rest the mouse on the star | The same for the post |
 | Click the pill | The [panel of the person](/manual/x-user/) |
 | Click the icon | The window to [trust or distrust](/manual/trust/) |
 | Click the star | The window to [rate the post](/manual/rate/) |
 | Click the number at the star, or the left side of the post | The [panel of the post](/manual/x-post/) |
 | Rest the mouse on a name or photo | X's own card, with the answer added to it |
+
+## What people wrote
+
+{% shot "star-card", "The card that opens at the star of the battery post: Rated 0.5 stars, 2 ratings. Mira Holt: Misleading, 1 star, The photo is an ordinary power bank. Aiko Tan: Spam, 0 stars, Nine seconds would melt the cable.", "The same at the star: two ratings, and two reasons.", "card" %}
+
+A number tells you what people think. A note tells you why. So the cards show up to three notes, and you don't have to leave the timeline for them.
+
+- **The nearest people come first.** Among those who are equally near, the ones most people trust, and then the newest.
+- **The small number after a name** is how near that person is. 1° is somebody you trust yourself. The pill above says 2°, because it is one more step from Mira to the post she rated.
+- **Your own answer takes nothing away.** After you have rated or trusted, you still read what the others wrote.
+- **Only people who count for you** are in the cards. A stranger's note never gets there.
+- **Long notes** from other apps, with more than 144 characters, are left out here. {% w "content.notes.seeAll" %} opens the panel, and there you find everything.
+
+When nobody wrote a note, you see the people and their answers without one.
 
 ## Where you see them
 

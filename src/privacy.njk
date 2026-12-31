@@ -18,7 +18,7 @@ templateEngineOverride: njk,md
 <div><h2>Everybody can see, for good</h2><ul>
 <li><b>Whom you trust and distrust</b>, with your note</li>
 <li><b>How you rate a post</b>, with the word and your note. It names the number of the post and the account that wrote it</li>
-<li>Which account belongs to which key, when you confirm it</li>
+<li>Which account belongs to which key, when you confirm it. Attention asks you first</li>
 <li>The profile and the list of relays, if you publish them</li>
 <li>Problem reports and comments on them</li>
 </ul></div>
@@ -42,7 +42,9 @@ As soon as your key stands in your X bio, everybody can see that all of it is yo
 
 ## What relays can see
 
-Every relay sees your internet address, like every website you visit. It also sees which keys your browser asks for, and that is a good part of your network. In this version it can also be asked about X accounts you have seen lately, up to 80 at a time, so it can learn something about what you read. It never gets the text of a post. If that matters to you, use a relay of somebody you trust, or [run your own](/relay/#run-your-own), and turn the others off.
+Every relay sees your internet address, like every website you visit. It also sees which keys your browser asks for, and that is a good part of your network.
+
+It is also asked about X accounts, up to 80 at a time: your own, the one you have open in the panel, those that have a key in their bio, and those somebody has said something about. An account you only scrolled past is not named. It never gets the text of a post. If that matters to you, use a relay of somebody you trust, or [run your own](/relay/#run-your-own), and turn the others off.
 
 ## What goes to others
 
@@ -58,7 +60,13 @@ There are no statistics about you, no advertising, and nothing is sold.
 
 ## What it reads on X
 
-Names, numbers, bios, and posts that X has already put on your screen. It does not search X in the background. It does not touch direct messages. It never posts, likes, or follows. The only thing it changes is what it adds to the page, and what [you ask it to hide](/manual/hide/).
+**Nothing before you agree.** On the first start, Attention tells you what it reads and what becomes public. Until you press Agree, it reads nothing on X, stores nothing about it, and asks no relay.
+
+After that it reads names, numbers, bios, and posts that X itself loads for the page you have open. It does not search X in the background.
+
+**What is private on X stays closed.** Attention never opens your messages, bookmarks, notifications, and settings, what you have liked, whom you have blocked or muted, your drafts, payments, or your chats with Grok.
+
+It never posts, likes, or follows. The only thing it changes is what it adds to the page, and what [you ask it to hide](/manual/hide/).
 
 ## The full text
 

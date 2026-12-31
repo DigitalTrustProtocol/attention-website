@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { pill, rated, stars, walk } from '../lib/walk.js'
+import { others, pill, rated, stars, walk } from '../lib/walk.js'
 const world = JSON.parse(readFileSync(new URL('../src/_data/world.json', import.meta.url)))
 const start = Object.fromEntries(world.start.map((k) => [k, 1]))
 
@@ -30,4 +30,12 @@ test('neutral is an answer, but no way further', () => {
   const r = walk({ mira: 0 }, world.claims)
   assert.equal(pill(r.mira), 'Neutral by you')
   assert.deepEqual(Object.keys(r), ['mira'])
+})
+test('what others wrote stays after your own answer, nearest first', () => {
+  const about = (key) => world.claims.filter((c) => c.about === key), who = (list) => list.map((s) => `${s.who} ${s.degree}`)
+  const before = others(about('miracle'), walk(start, world.claims)), after = others(about('miracle'), walk({ ...start, miracle: 1 }, world.claims))
+  assert.deepEqual(who(before), ['mira 1', 'aiko 1'])
+  assert.deepEqual(after, before)
+  assert.deepEqual(who(others(world.ratings.filter((r) => r.post === 1), walk(start, world.claims))), ['mira 1', 'aiko 1'])
+  assert.deepEqual(others(about('miracle'), walk({ kai: 1 }, world.claims)), [], 'strangers are never heard')
 })

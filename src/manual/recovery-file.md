@@ -10,6 +10,7 @@ order: 12
 1. Press {% w "recovery.save" %} at the start of the side panel. Or open the gear and choose {% w "settings.users" %}.
 2. There, you can tick {% w "recovery.passwordOption" %}.
 3. The file is in your downloads. Its name is *attention-recovery-* and the date. Move it to a safe place: a USB stick in a drawer, or your password manager.
+4. Attention asks {% w "recovery.askSaved" %} Look first, then press {% w "recovery.savedYes" %}.
 {% endsteps %}
 
 The reminder disappears when every key has been saved. When you make a new key later, it comes back.
@@ -28,7 +29,7 @@ At the moment, more people lose a key than have one stolen. That is why the pass
 {% shot "recover", "I have a recovery file. Choose the file you saved from Attention. A button: Choose file.", "" %}
 
 {% steps %}
-1. In a new browser, open Attention and press {% w "start.haveKey" %}.
+1. In a new browser, open Attention and press {% w "start.agreeHaveKey" %}.
 2. Choose {% w "recovery.have" %}, then {% w "recovery.choose" %}.
 3. Type the password, if the file has one.
 {% endsteps %}

@@ -30,7 +30,7 @@ for (const [file, html] of pages) {
 
 // Nothing private in the repository. Keep the words general, because this file is public too.
 const secret = [[/\b(?:10|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d+\.\d+\b/, 'an internal address'], [/\bnsec1[02-9ac-hj-np-z]{20,}/, 'a secret key'], [/BEGIN [A-Z ]*PRIVATE KEY/, 'a private key'], [/gh[pousr]_[A-Za-z0-9]{20,}/, 'a token'], [/[A-Z]:[\\/]Users[\\/]/i, 'a path of a computer'], [/[\w.+-]+@(?!trust\.dance|example\.|11ty|latest)[\w-]+\.(?:com|net|org|dk|de)\b/, 'an email address']]
-for (const file of files(root, ['node_modules', '.git', '_site'])) {
+for (const file of files(root, ['node_modules', '.git', '_site', 'out', 'out-dark', 'look'])) {
   if (/\.(webp|png|woff2)$/.test(file) || file.endsWith('package-lock.json')) continue
   const text = readFileSync(file, 'utf8'), name = path.relative(root, file)
   for (const [pattern, what] of secret) { const hit = text.match(pattern); if (hit && name !== path.join('scripts', 'check.mjs') && !/noreply@anthropic|words\.json|gabarito-license/.test(hit[0] + name)) problems.push(`${name}: ${what}: ${hit[0]}`) }
