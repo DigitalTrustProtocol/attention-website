@@ -10,7 +10,7 @@ order: 14
 
 At the start of the side panel, under {% w "panel.mode" %}, press {% w "panel.modeDemo" %}. A new user is asked right after making a key.
 
-Attention now makes up a network. It takes the accounts it has seen on X and lets them trust, distrust, and rate each other at random. As you scroll, more accounts join.
+Attention now makes up a network. It takes the accounts it has seen on X and lets them trust, distrust, and rate each other at random. As you scroll, more accounts join. Their notes are nonsense text, so that nobody seems to say something they never said. On X, every mark has a small **DEMO** beside it, also on a screenshot.
 
 {% shot "demo", "The start of the panel in Demo, with a blue note: Demo data is random and not a picture of reality.", "" %}
 
